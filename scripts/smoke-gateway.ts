@@ -1,0 +1,10 @@
+import { FlowCapAgent } from '../sdk/src/index';
+import { generatePrivateKey } from 'viem/accounts';
+const agent = new FlowCapAgent({ sessionKey: generatePrivateKey(), owner: '0x000000000000000000000000000000000000dEaD', vault: process.env.VITE_FLOWCAP_VAULT as `0x${string}`, fetch: globalThis.fetch });
+const body = JSON.stringify({ query: 'arc usdc' });
+const r402 = await fetch('http://localhost:3001/v1/search', { method: 'POST', body });
+console.log('no payment ->', r402.status, ((await r402.json()) as { accepts: Array<{ maxAmountRequired: string }> }).accepts[0].maxAmountRequired);
+const bad = await fetch('http://localhost:3001/v1/search', { method: 'POST', body: '{}' });
+console.log('invalid body ->', bad.status);
+const res = await agent.fetch('http://localhost:3001/v1/search', { method: 'POST', body });
+console.log('paid with unregistered key ->', res.status, await res.text());
