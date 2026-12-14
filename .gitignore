@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.circle/
+recovery_file*
+traces.jsonl
+console.jsonl
+
+# foundry
+contracts/out/
+contracts/cache/
+cache/
+broadcast/
+
+# gateway runtime state
+gateway/data/
